@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA UT — Tracking Pengiriman</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Internal CSS: khusus halaman tracking -->
+  <style>
+    /* Animasi masuk untuk hasil tracking */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #hasilTracking {
+      animation: slideIn .3s var(--ease);
+    }
+
+    /* Warna dot timeline dari JS */
+    .timeline-item.done .timeline-dot {
+      background: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .timeline-item.latest .timeline-dot {
+      background: var(--navy);
+      box-shadow: 0 0 0 2px var(--navy);
+      animation: dotPulse 1.8s ease infinite;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation">
+    <div class="nav-brand"><a href="dashboard.html">📚 SITTA UT</a></div>
+    <ul class="nav-links">
+      <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html" class="active">Tracking Pengiriman</a></li>
+      <li class="dropdown">
+      <a href="#">Laporan ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">📊 Monitoring Progress DO Bahan Ajar</a></li>
+        <li><a href="#">📋 Rekap Bahan Ajar</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Histori Transaksi Bahan Ajar</a></li>
+      <li><a href="index.html" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== KONTEN UTAMA ===== -->
+  <main class="page-main">
+
+    <header class="page-header">
+      <h1>🚚 Tracking Pengiriman</h1>
+      <p>Lacak status pengiriman bahan ajar berdasarkan Nomor Delivery Order.</p>
+    </header>
+
+    <!-- Form Cari -->
+    <section class="search-section" aria-label="Pencarian DO">
+      <h2>Nomor Delivery Order</h2>
+      <div class="search-box">
+        <input type="text" id="inputNoDO" placeholder="Contoh: 2023001234"
+          onkeypress="if(event.key==='Enter') cariTracking()">
+        <button class="btn-primary" onclick="cariTracking()">🔍 Cari</button>
+      </div>
+      <!-- TIPE 3: Inline CSS -->
+      <p class="contoh-do" style="margin-top:12px;">
+        Coba nomor DO: &nbsp;
+        <a href="#" onclick="return isiContoh('2023001234')">2023001234</a> &nbsp;·&nbsp;
+        <a href="#" onclick="return isiContoh('2023005678')">2023005678</a>
+      </p>
+    </section>
+
+    <!-- Hasil Tracking (disembunyikan, ditampilkan JS) -->
+    <section id="hasilTracking" style="display:none;" aria-live="polite">
+
+      <!-- Card info paket -->
+      <article class="tracking-info-card">
+        <div class="tracking-header">
+          <div>
+            <h2 id="trackNama">—</h2>
+            <p class="sub" id="trackNomorDO">—</p>
+          </div>
+          <span id="trackStatus" class="status-badge">—</span>
+        </div>
+
+        <!-- Progress bar visual -->
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <p id="progressLabel"></p>
+        </div>
+
+        <!-- Detail -->
+        <div class="tracking-detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Ekspedisi</span>
+            <span id="trackEkspedisi" class="detail-value">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Tanggal Kirim</span>
+            <span id="trackTanggal" class="detail-value">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Kode Paket</span>
+            <span id="trackPaket" class="detail-value">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Total Pembayaran</span>
+            <span id="trackTotal" class="detail-value">—</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Timeline perjalanan -->
+      <article class="timeline-card">
+        <h3>📍 Perjalanan Paket</h3>
+        <!-- Diisi oleh renderHasilTracking() di script.js -->
+        <div id="timelineContainer" class="timeline"></div>
+      </article>
+
+    </section>
+
+    <!-- Pesan jika DO tidak ditemukan -->
+    <section id="pesanTidakDitemukan" style="display:none;" aria-live="polite">
+      <div class="tidak-ditemukan">
+        ❌ Nomor DO <strong id="noDOTidakDitemukan"></strong> tidak ditemukan.<br>
+        Periksa kembali nomor yang Anda masukkan.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Universitas Terbuka — SITTA</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Script tambahan khusus halaman tracking: progress bar -->
+  <script>
+    var _cariTrackingAsli = cariTracking;
+    cariTracking = function () {
+      _cariTrackingAsli();
+      var noDO = document.getElementById('inputNoDO').value.trim();
+      var data = dataTracking[noDO];
+      if (data) {
+        var total = data.perjalanan.length;
+        var persen = Math.min(Math.round((total / 6) * 100), 100);
+        document.getElementById('progressBarFill').style.width = persen + '%';
+        document.getElementById('progressLabel').textContent =
+          'Progress pengiriman: ' + persen + '% (' + total + ' dari 6 langkah)';
+        document.getElementById('noDOTidakDitemukan').textContent = noDO;
+      }
+    };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA UT — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Menu utama">
+    <div class="nav-brand">📚 SITTA UT</div>
+    <ul class="nav-links">
+      <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html">Tracking Pengiriman</a></li>
+      <li class="dropdown">
+      <a href="#">Laporan ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">📊 Monitoring Progress DO Bahan Ajar</a></li>
+        <li><a href="#">📋 Rekap Bahan Ajar</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Histori Transaksi Bahan Ajar</a></li>
+      <li><a href="index.html" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== KONTEN UTAMA ===== -->
+  <main class="dashboard-main">
+
+    <!-- Hero Greeting — diisi JS -->
+    <div class="dashboard-hero">
+      <p id="greeting">
+        <span class="hero-dot"></span>Memuat...
+      </p>
+      <p id="infoRole"></p>
+      <!-- TIPE 3: Inline CSS -->
+      <p
+        style="color:rgba(255,255,255,.35); font-size:.78rem; margin-top:16px; position:relative; letter-spacing:.04em; text-transform:uppercase;">
+        Dashboard Aplikasi SITTA — Universitas Terbuka
+      </p>
+    </div>
+
+    <!-- Menu Utama -->
+    <p class="section-label">Menu Utama</p>
+    <div class="menu-grid">
+      <a href="stok.html" class="menu-card">
+        <span class="menu-icon">📦</span>
+        <h3>Informasi Bahan Ajar</h3>
+        <p>Lihat &amp; kelola data stok bahan ajar</p>
+      </a>
+      <a href="tracking.html" class="menu-card">
+        <span class="menu-icon">🚚</span>
+        <h3>Tracking Pengiriman</h3>
+        <p>Pantau status pengiriman Delivery Order</p>
+      </a>
+      <a href="#" class="menu-card">
+        <span class="menu-icon">📊</span>
+        <h3>Monitoring Progress DO</h3>
+        <p>Laporan progress delivery order bahan ajar</p>
+      </a>
+      <a href="#" class="menu-card">
+        <span class="menu-icon">📋</span>
+        <h3>Rekap Bahan Ajar</h3>
+        <p>Rekap distribusi bahan ajar ke UPBJJ</p>
+      </a>
+      <a href="#" class="menu-card">
+        <span class="menu-icon">🕐</span>
+        <h3>Histori Transaksi</h3>
+        <p>Riwayat semua transaksi bahan ajar</p>
+      </a>
+    </div>
+
+    <!-- Ringkasan Stok — diisi JS -->
+    <section aria-label="Ringkasan stok">
+      <p class="section-label">Ringkasan Stok Bahan Ajar</p>
+      <p style="font-size:.82rem; color:var(--gray-400); margin-bottom:16px;">
+        <span style="color:var(--red); font-weight:700;">⚠ Merah</span> = stok di bawah 200 eks &nbsp;·&nbsp;
+        <span style="color:var(--green); font-weight:700;">✓ Hijau</span> = stok aman
+      </p>
+      <!-- Container diisi oleh tampilkanStats() di script.js -->
+      <div id="statsContainer" class="stats-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Universitas Terbuka — Sistem Informasi Tiras dan Transaksi Bahan Ajar (SITTA)</p>
+  </footer>
+
+  <div id="modalDetail" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailJudul">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModal('modalDetail')">&times;</button>
+      <h2 id="detailJudul">Detail Bahan Ajar</h2>
+      <img id="detailCover" src="" alt="Cover" style="width:100%;border-radius:12px;margin-bottom:16px;object-fit:cover;max-height:220px;">
+      <p><strong>Nama:</strong> <span id="detailNamaBarang">—</span></p>
+      <p><strong>Kode Barang:</strong> <span id="detailKodeBarang">—</span></p>
+      <p><strong>Kode Lokasi:</strong> <span id="detailKodeLokasi">—</span></p>
+      <p><strong>Jenis:</strong> <span id="detailJenisBarang">—</span></p>
+      <p><strong>Edisi:</strong> <span id="detailEdisi">—</span></p>
+      <p><strong>Stok:</strong> <span id="detailStok">—</span></p>
+    </div>
+  </div>
+  <div id="modalBackdrop" class="modal-backdrop" onclick="tutupSemuaModal()"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

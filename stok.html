@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA UT — Informasi Stok Bahan Ajar</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation">
+    <div class="nav-brand"><a href="dashboard.html">📚 SITTA UT</a></div>
+    <ul class="nav-links">
+      <li><a href="stok.html" class="active">Informasi Bahan Ajar</a></li>
+      <li><a href="tracking.html">Tracking Pengiriman</a></li>
+      <li class="dropdown">
+      <a href="#">Laporan ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">📊 Monitoring Progress DO Bahan Ajar</a></li>
+        <li><a href="#">📋 Rekap Bahan Ajar</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Histori Transaksi Bahan Ajar</a></li>
+      <li><a href="index.html" onclick="logout()">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== KONTEN UTAMA ===== -->
+  <main class="page-main">
+
+    <header class="page-header">
+      <h1>📦 Informasi Stok Bahan Ajar</h1>
+      <p>
+        Data stok bahan ajar di seluruh UPBJJ. &nbsp;
+        <!-- TIPE 3: Inline CSS -->
+        <span style="color:var(--red); font-weight:700;">⚠ Stok &lt; 200</span>
+        perlu pengisian ulang segera.
+      </p>
+    </header>
+
+    <!-- Form Tambah Data -->
+    <!--
+    Form ini diproses JavaScript:
+    - getElementById().value → ambil nilai input
+    - tambahBahanAjar() → validasi + push ke array + renderTabel()
+    - renderTabel() → createElement/appendChild untuk render baris baru
+  -->
+    <section class="tambah-section" aria-label="Form tambah bahan ajar">
+      <h2>Tambah Data Bahan Ajar</h2>
+
+      <!-- Notifikasi sukses/error (diisi JS) -->
+      <div id="notifStok" class="notif"></div>
+
+      <div class="tambah-form">
+        <input type="text" id="inputKodeLokasi" placeholder="Kode Lokasi*" title="Contoh: 0JKT01">
+        <input type="text" id="inputKodeBarang" placeholder="Kode Barang*" title="Contoh: EKMA4216">
+        <input type="text" id="inputNamaBarang" placeholder="Nama Barang*" title="Nama lengkap bahan ajar">
+        <input type="text" id="inputJenis" placeholder="Jenis*" title="Contoh: BMP / Suplemen">
+        <input type="text" id="inputEdisi" placeholder="Edisi*" title="Contoh: 1, 2, 3">
+        <input type="number" id="inputStok" placeholder="Jumlah Stok*" min="0">
+        <button class="btn-success" onclick="tambahBahanAjar()">➕ Tambah</button>
+      </div>
+    </section>
+
+    <!-- Tabel Data Bahan Ajar -->
+    <!--
+    Tabel ini KOSONG saat HTML dimuat.
+    Isi tabel dibuat sepenuhnya oleh JavaScript:
+    - loadTabelBahanAjar() dipanggil saat DOMContentLoaded
+    - renderTabel() membangun setiap <tr> via createElement()
+    - filterBarang() menyaring baris berdasarkan input pencarian
+    - hapusBarang() menghapus baris + merender ulang
+  -->
+    <section class="tabel-section" aria-label="Tabel stok bahan ajar">
+
+      <div class="tabel-header">
+        <h2>Daftar Stok Bahan Ajar</h2>
+        <input type="text" id="searchBarang" placeholder="🔍 Cari nama / kode barang..." oninput="filterBarang()">
+      </div>
+
+      <div class="tabel-wrapper">
+        <!--
+        Elemen semantik tabel HTML:
+        <table>  — wadah tabel
+        <thead>  — kepala kolom
+        <tbody>  — baris data (diisi JS)
+        <th>     — header kolom
+        <tr><td> — baris dan sel data
+      -->
+        <table id="tabelBahanAjar">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kode Lokasi</th>
+              <th>Kode Barang</th>
+              <th>Nama Barang</th>
+              <th>Jenis</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelBody">
+            <!-- Diisi otomatis oleh script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:.78rem; color:var(--gray-400); margin-top:14px;">
+        ✓ <span style="color:var(--green); font-weight:700;">Hijau</span> = stok &ge;200 &nbsp;·&nbsp;
+        ⚠ <span style="color:var(--red); font-weight:700;">Merah</span> = stok &lt;200, perlu restock
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Universitas Terbuka — SITTA</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

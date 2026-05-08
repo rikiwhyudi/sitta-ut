@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA UT — Login</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Internal CSS: khusus halaman login -->
+  <style>
+    .link-action {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: .875rem;
+      color: var(--navy);
+      font-weight: 600;
+      padding: 0;
+      transition: color var(--tr);
+    }
+
+    .link-action:hover {
+      color: var(--navy-400);
+      text-decoration: underline;
+    }
+
+    .form-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .84rem;
+      color: var(--gray-600);
+      cursor: pointer;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--navy);
+    }
+
+    /* Responsive: tumpuk di layar kecil */
+    @media (max-width: 760px) {
+      .login-split {
+        flex-direction: column;
+      }
+
+      .login-panel-left {
+        flex: 0 0 auto;
+        padding: 40px 32px 32px;
+      }
+
+      .brand-features {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="login-body">
+  <div class="login-split">
+
+    <!-- ===== PANEL KIRI: BRANDING ===== -->
+    <aside class="login-panel-left">
+      <div class="brand-circle"></div>
+
+      <div class="brand-content">
+        <div class="brand-badge">
+          <div class="brand-badge-dot"></div>
+          Universitas Terbuka
+        </div>
+
+        <h1>Sistem <span>SITTA</span><br>Bahan Ajar UT</h1>
+        <p>Platform pengelolaan tiras dan transaksi bahan ajar secara digital untuk seluruh UPBJJ di Indonesia.</p>
+
+        <div class="brand-divider"></div>
+
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="brand-feature-icon">📦</div>
+            Kelola stok bahan ajar secara real-time
+          </div>
+          <div class="brand-feature">
+            <div class="brand-feature-icon">🚚</div>
+            Tracking pengiriman Delivery Order
+          </div>
+          <!-- <div class="brand-feature">
+          <div class="brand-feature-icon">📊</div>
+          Laporan &amp; monitoring distribusi
+        </div> -->
+          <div class="brand-feature">
+            <div class="brand-feature-icon">🔒</div>
+            Akses berbasis peran pengguna
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- ===== END PANEL KIRI ===== -->
+
+
+    <!-- ===== PANEL KANAN: FORM LOGIN ===== -->
+    <div class="login-panel-right">
+      <main class="login-card">
+
+        <!-- Header -->
+        <header class="login-header">
+          <div class="login-logo">📚</div>
+          <h1>Selamat Datang</h1>
+          <p>Masuk ke akun SITTA Anda</p>
+          <!-- TIPE 3 — Inline CSS -->
+          <p class="sub-title" style="color: #8E9CB8; margin-top: 4px; font-size: .72rem;">
+            SISTEM INFORMASI TIRAS DAN TRANSAKSI BAHAN AJAR
+          </p>
+        </header>
+
+        <!-- Notifikasi error -->
+        <div id="notifLogin" class="notif"></div>
+
+        <!-- Form -->
+        <section>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon-wrap">
+              <span class="icon">📧</span>
+              <input type="email" id="email" placeholder="email@ut.ac.id" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="icon">🔒</span>
+              <input type="password" id="password" placeholder="Masukkan password Anda"
+                onkeypress="if(event.key==='Enter') login()" autocomplete="current-password">
+            </div>
+          </div>
+
+          <div class="form-footer-row">
+            <label class="remember-label">
+              <input type="checkbox"> Ingat saya
+            </label>
+            <button class="link-action" onclick="bukaModal('modalLupaPassword')">
+              Lupa Password?
+            </button>
+          </div>
+
+          <button class="btn-primary" onclick="login()">
+            Masuk ke SITTA
+          </button>
+
+          <hr class="login-divider">
+
+          <div style="text-align:center;">
+            <span style="font-size:.84rem; color:var(--gray-500);">
+              Belum punya akun?
+            </span>
+            <button class="link-action" style="margin-left:6px;" onclick="bukaModal('modalDaftar')">
+              Daftar Sekarang
+            </button>
+          </div>
+        </section>
+
+        <!-- Info demo -->
+        <aside class="login-info-box">
+          <strong>🔑 Akun Demo:</strong>
+          Email <code>admin@ut.ac.id</code> &nbsp;/&nbsp;
+          Password <code>admin123</code>
+        </aside>
+
+      </main>
+    </div>
+    <!-- ===== END PANEL KANAN ===== -->
+
+  </div><!-- end .login-split -->
+
+
+  <!-- ===== MODAL: LUPA PASSWORD ===== -->
+  <div id="modalLupaPassword" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModal('modalLupaPassword')">&times;</button>
+      <h2>🔑 Lupa Password</h2>
+      <p>Masukkan email yang terdaftar. Instruksi reset password akan dikirim ke inbox Anda.</p>
+      <div class="form-group">
+        <label for="emailReset">Email Terdaftar</label>
+        <input type="email" id="emailReset" placeholder="email@ut.ac.id">
+      </div>
+      <button class="btn-primary" onclick="kirimReset()">Kirim Instruksi</button>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: DAFTAR ===== -->
+  <div id="modalDaftar" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModal('modalDaftar')">&times;</button>
+      <h2>📝 Daftar Akun Baru</h2>
+      <div class="form-group">
+        <label for="regNama">Nama Lengkap</label>
+        <input type="text" id="regNama" placeholder="Nama lengkap Anda">
+      </div>
+      <div class="form-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="email@ut.ac.id">
+      </div>
+      <div class="form-group">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Minimal 6 karakter">
+      </div>
+      <div class="form-group">
+        <label for="regKonfirmasi">Konfirmasi Password</label>
+        <input type="password" id="regKonfirmasi" placeholder="Ulangi password">
+      </div>
+      <button class="btn-primary" onclick="daftar()">Daftar Sekarang</button>
+    </div>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="tutupSemuaModal()"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
